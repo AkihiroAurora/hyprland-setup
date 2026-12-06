@@ -15,14 +15,18 @@ local rtp = vim.opt.rtp
 rtp:prepend(lazypath)
 
 require("lazy").setup({
-	require("plugins.colortheme"),
-	require("plugins.neotree"),
-	require("plugins.lualine"),
-	require("plugins.treesitter"),
-	require("plugins.telescope"),
-	require("plugins.lsp"),
+	require("plugins.aerial"),
 	require("plugins.autocompletion"),
+	require("plugins.colortheme"),
+	require("plugins.formatting"),
 	require("plugins.gitsigns"),
 	require("plugins.indent-blankline"),
+	require("plugins.linting"),
+	require("plugins.lsp"),
+	require("plugins.lualine"),
 	require("plugins.misc"),
+	require("plugins.neotree"),
+	require("plugins.render-markdown"),
+	require("plugins.telescope"),
+	require("plugins.treesitter"),
 })
