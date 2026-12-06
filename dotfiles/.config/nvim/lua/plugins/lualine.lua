@@ -1,22 +1,27 @@
+-- Set lualine as statusline
 return {
 	"nvim-lualine/lualine.nvim",
 	config = function()
+		local hide_in_width = function()
+			return vim.fn.winwidth(0) > 100
+		end
+
 		local mode = {
 			"mode",
 			fmt = function(str)
-				return " " .. str
+				if hide_in_width() then
+					return " " .. str
+				else
+					return " " .. str:sub(1, 1) -- displays only the first character of the mode
+				end
 			end,
 		}
 
 		local filename = {
 			"filename",
-			file_status = true,
-			path = 0,
+			file_status = true, -- displays file status (readonly status, modified status)
+			path = 0, -- 0 = just filename, 1 = relative path, 2 = absolute path
 		}
-
-		local hide_in_width = function()
-			return vim.fn.winwidth(0) > 100
-		end
 
 		local diagnostics = {
 			"diagnostics",
@@ -39,10 +44,13 @@ return {
 		require("lualine").setup({
 			options = {
 				icons_enabled = true,
-				theme = "auto",
+				theme = nord_theme,
+				-- Some useful glyphs:
+				-- https://www.nerdfonts.com/cheat-sheet
+				--        
 				section_separators = { left = "", right = "" },
 				component_separators = { left = "", right = "" },
-				disabled_filetypes = { "alpha", "neo-tree" },
+				disabled_filetypes = { "neo-tree" },
 				always_divide_middle = true,
 			},
 			sections = {
@@ -67,7 +75,7 @@ return {
 				lualine_z = {},
 			},
 			tabline = {},
-			extensions = { "fugitive" },
+			extensions = {},
 		})
 	end,
 }
