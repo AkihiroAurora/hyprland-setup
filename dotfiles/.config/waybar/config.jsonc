@@ -1,63 +1,80 @@
 {
     "layer": "top",
-    "modules-left": ["hyprland/workspaces", "hyprland/window"],
-    "modules-center": ["clock"],
-    "modules-right": ["pulseaudio", "cpu", "memory", "network"],
-
-
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "group/tray",
+        "pulseaudio",
+        "cpu",
+        "memory",
+        "network"
+    ],
     "hyprland/workspaces": {
-	"format": "{name}"
+        "format": "{name}"
     },
-
-
     "hyprland/window": {
-    "format": "{}",
-    "max-length": 60,
-    "separate-outputs": true,
-    "tooltip": false
+        "format": "{}",
+        "max-length": 60,
+        "separate-outputs": true,
+        "tooltip": false
     },
-
-
     "clock": {
         "format": " {:%I:%M %p}",
         "format-alt": "󰃰 {:%A, %B %d, %Y (%I:%M %p)}",
         "interval": 60,
         "tooltip": false
     },
-
+    "group/tray": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "click-to-reveal": true,
+            "children-class": "tray-hidden"
+        },
+        "modules": [
+            "custom/tray-toggle",
+            "tray"
+        ]
+    },
+    "custom/tray-toggle": {
+        "format": "",
+        "tooltip": false
+    },
     "tray": {
-    "icon-size": 21,
-    "spacing": 10
+        "icon-size": 21,
+        "spacing": 10
     },
-
     "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰖁 Muted",
-    "format-icons": ["󰕿", "󰖀", "󰕾"],
-    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-    "scroll-step": 5,
-    "tooltip": false
+        "format": "{icon} {volume}%",
+        "format-muted": "󰖁 Muted",
+        "format-icons": [
+            "󰕿",
+            "󰖀",
+            "󰕾"
+        ],
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "scroll-step": 5,
+        "tooltip": false
     },
-
-
     "cpu": {
-    "format": " {usage}%",
-    "interval": 1,
-    "tooltip": false
+        "format": " {usage}%",
+        "interval": 1,
+        "tooltip": false
     },
-
-
     "memory": {
-    "format": " {percentage}%",
-    "interval": 15,
-    "tooltip": false
+        "format": " {percentage}%",
+        "interval": 15,
+        "tooltip": false
     },
-
-
     "network": {
-    "format-ethernet": "󰈀 Ethernet",
-    "format-disconnected": "󰖪",
-    "interval": 3,
-    "tooltip": false
+        "format-ethernet": "󰈀 Ethernet",
+        "format-disconnected": "󰖪",
+        "interval": 3,
+        "tooltip": false
     }
 }
