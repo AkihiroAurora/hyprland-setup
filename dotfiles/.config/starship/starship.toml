@@ -1,0 +1,37 @@
+format = """
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$cmd_duration\
+$line_break\
+$character"""
+
+add_newline = true
+
+[directory]
+style = 'fg:#00ccff'
+format = ' [$path ]($style)'
+truncation_length = 3
+truncation_symbol = '…/'
+truncate_to_repo = false
+
+[git_branch]
+style = 'fg:#33cc33'
+format = '[$branch]($style)'
+
+[git_status]
+style = 'fg:#33cc33'
+format = '([$all_status$ahead_behind]($style))'
+
+[fill]
+symbol = ' '
+
+[cmd_duration]
+min_time = 500
+style = 'fg:yellow'
+format = '[$duration]($style)'
+
+[character]
+success_symbol = ' [❯](#00ff00)'
+error_symbol = ' [❯](#ff3300)'

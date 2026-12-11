@@ -80,7 +80,6 @@ main() {
     setup_chaotic_aur
     setup_mirror_list
     install_all_packages
-    setup_oh_my_posh
 
     backup_config
     install_grub_theme

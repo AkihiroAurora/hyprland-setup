@@ -6,49 +6,6 @@ is_installed() {
     pacman -Qi "$1" &>/dev/null
 }
 
-setup_oh_my_posh() {
-    if command -v oh-my-posh &>/dev/null; then
-        print_info "oh-my-posh already installed"
-        return 0
-    fi
-
-    if ! sudo pacman -S --noconfirm --needed unzip; then
-        print_error "couldn't install unzip"
-        return 1
-    fi
-
-    local tmp
-    tmp=$(mktemp) || {
-        print_error "mktemp failed"
-        return 1
-    }
-
-    if ! curl -fsSL https://ohmyposh.dev/install.sh -o "$tmp"; then
-        print_error "couldn't download the oh-my-posh installer from ohmyposh.dev"
-        rm -f "$tmp"
-        return 1
-    fi
-    if [ ! -s "$tmp" ]; then
-        print_error "oh-my-posh installer came back empty"
-        rm -f "$tmp"
-        return 1
-    fi
-
-    if ! sudo bash "$tmp" -d /usr/bin/; then
-        print_error "the oh-my-posh installer failed"
-        rm -f "$tmp"
-        return 1
-    fi
-    rm -f "$tmp"
-
-    if command -v oh-my-posh &>/dev/null; then
-        print_success "oh-my-posh installed"
-    else
-        print_error "installer reported ok but oh-my-posh isn't on PATH"
-        return 1
-    fi
-}
-
 install_packages() {
     local packages=("$@")
     local to_install=()
