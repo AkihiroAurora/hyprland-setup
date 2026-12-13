@@ -41,8 +41,9 @@ zinit snippet OMZP::archlinux
 # ============================================
 # PROMPT
 # ============================================
-if command -v oh-my-posh &> /dev/null; then
-    eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/zen.toml)"
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+if command -v starship &> /dev/null; then
+    eval "$(starship init zsh)"
 fi
 
 # ============================================
