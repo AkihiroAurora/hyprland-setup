@@ -19,7 +19,7 @@ hl.config({
 	decoration = {
 		rounding = 3,
 		blur = {
-			enabled = true,
+			enabled = false,
 		},
 
 		shadow = {
