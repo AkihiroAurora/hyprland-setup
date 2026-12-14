@@ -83,43 +83,6 @@ setup_aur_helper() {
     print_success "paru installed"
 }
 
-setup_chaotic_aur() {
-    if grep -q '^\[chaotic-aur\]' /etc/pacman.conf 2>/dev/null; then
-        print_info "chaotic-aur already configured"
-        return 0
-    fi
-
-    print_info "adding the chaotic-aur repo"
-
-    backup_file /etc/pacman.conf
-
-    if ! sudo pacman-key --recv-key 3056513887B78AEB --keyserver keyserver.ubuntu.com; then
-        print_error "couldn't fetch the chaotic-aur key (keyserver unreachable?)"
-        return 1
-    fi
-    if ! sudo pacman-key --lsign-key 3056513887B78AEB; then
-        print_error "couldn't sign the chaotic-aur key locally"
-        return 1
-    fi
-    if ! sudo pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-keyring.pkg.tar.zst'; then
-        print_error "couldn't install chaotic-keyring"
-        return 1
-    fi
-    if ! sudo pacman -U --noconfirm 'https://cdn-mirror.chaotic.cx/chaotic-aur/chaotic-mirrorlist.pkg.tar.zst'; then
-        print_error "couldn't install chaotic-mirrorlist"
-        return 1
-    fi
-
-    printf '\n[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist\n' | sudo tee -a /etc/pacman.conf >/dev/null
-
-    if ! sudo pacman -Sy --noconfirm; then
-        print_error "pacman -Sy failed after adding chaotic-aur"
-        return 1
-    fi
-
-    print_success "chaotic-aur ready"
-}
-
 setup_mirror_list() {
     print_info "refreshing mirrors with reflector"
 

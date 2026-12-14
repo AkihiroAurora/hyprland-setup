@@ -10,9 +10,6 @@ source "$SCRIPT_DIR/utils/packages.sh"
 source "$SCRIPT_DIR/themes/grub.sh"
 source "$SCRIPT_DIR/themes/sddm.sh"
 source "$SCRIPT_DIR/themes/gtk.sh"
-source "$SCRIPT_DIR/themes/swaync.sh"
-source "$SCRIPT_DIR/themes/yazi.sh"
-source "$SCRIPT_DIR/themes/btop.sh"
 source "$SCRIPT_DIR/themes/wallpapers.sh"
 source "$SCRIPT_DIR/themes/dotfiles.sh"
 source "$SCRIPT_DIR/themes/zsh.sh"
@@ -77,7 +74,6 @@ main() {
     fi
 
     setup_aur_helper
-    setup_chaotic_aur
     setup_mirror_list
     install_all_packages
 
@@ -85,9 +81,6 @@ main() {
     install_grub_theme
     install_sddm_theme
     setup_gtk_theme
-    install_swaync_theme
-    install_yazi_theme
-    install_btop_theme
     install_dotfiles
     install_wallpapers
     setup_zsh_shell
