@@ -21,6 +21,7 @@ require("lazy").setup({
 	require("plugins.formatting"),
 	require("plugins.gitsigns"),
 	require("plugins.indent-blankline"),
+	require("plugins.lazygit"),
 	require("plugins.linting"),
 	require("plugins.lsp"),
 	require("plugins.lualine"),
