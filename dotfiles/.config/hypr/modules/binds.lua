@@ -4,8 +4,8 @@ local mainMod = "ALT"
 -- Application binds
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("nautilus"))
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun"))
-hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("~/.config/rofi/scripts/wallpaper-launcher.sh"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
+hl.bind(mainMod .. " + CTRL + W", hl.dsp.exec_cmd("qs ipc call wallpaper toggle"))
 
 -- Window management
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
