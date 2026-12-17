@@ -52,6 +52,11 @@ Scope {
         launcherPanel.visible = false;
     }
 
+    onSelectedIndexChanged: Qt.callLater(() => {
+        if (root.selectedIndex >= 0 && root.selectedIndex < resultsList.count)
+            resultsList.positionViewAtIndex(root.selectedIndex, ListView.Contain);
+    })
+
     PanelWindow {
         id: launcherPanel
         visible: false
@@ -146,30 +151,30 @@ Scope {
                                 verticalAlignment: Text.AlignVCenter
                             }
 
-                            onTextChanged: root.selectedIndex = text === "" ? -1 : 0
+                            // Reset selection AFTER the model has rebuilt.
+                            onTextChanged: Qt.callLater(() => {
+                                root.selectedIndex = (searchInput.text === "" || filteredApps.values.length === 0) ? -1 : 0;
+                            })
 
                             Keys.onEscapePressed: launcherPanel.visible = false
 
                             Keys.onPressed: event => {
-                                if (event.key === Qt.Key_Down) {
+                                const count = resultsList.count;
+                                if (event.key === Qt.Key_Down || event.key === Qt.Key_Tab) {
                                     event.accepted = true;
-                                    root.selectedIndex = Math.min(root.selectedIndex + 1, resultsList.count - 1);
-                                    resultsList.positionViewAtIndex(root.selectedIndex, ListView.Contain);
+                                    if (count > 0)
+                                        root.selectedIndex = Math.min(root.selectedIndex + 1, count - 1);
                                 } else if (event.key === Qt.Key_Up) {
                                     event.accepted = true;
-                                    root.selectedIndex = Math.max(root.selectedIndex - 1, 0);
-                                    resultsList.positionViewAtIndex(root.selectedIndex, ListView.Contain);
+                                    if (count > 0)
+                                        root.selectedIndex = Math.max(root.selectedIndex - 1, 0);
                                 } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
                                     event.accepted = true;
-                                    if (root.selectedIndex >= 0) {
+                                    if (root.selectedIndex >= 0 && root.selectedIndex < count) {
                                         const entry = filteredApps.values[root.selectedIndex];
                                         if (entry)
                                             root.launchApp(entry);
                                     }
-                                } else if (event.key === Qt.Key_Tab) {
-                                    event.accepted = true;
-                                    root.selectedIndex = Math.min(root.selectedIndex + 1, resultsList.count - 1);
-                                    resultsList.positionViewAtIndex(root.selectedIndex, ListView.Contain);
                                 }
                             }
                         }
@@ -193,25 +198,14 @@ Scope {
                     clip: true
                     spacing: 2
                     boundsBehavior: Flickable.StopAtBounds
-                    currentIndex: root.selectedIndex
-                    highlightMoveDuration: 150
-                    highlightMoveVelocity: -1
-
-                    highlight: Rectangle {
-                        radius: 8
-                        color: "#313244"
-                        visible: root.selectedIndex >= 0
-
-                        Rectangle {
-                            width: 3
-                            height: 24
-                            radius: 2
-                            color: "#cba6f7"
-                            anchors.left: parent.left
-                            anchors.leftMargin: 2
-                            anchors.verticalCenter: parent.verticalCenter
-                        }
-                    }
+                    onCountChanged: Qt.callLater(() => {
+                        if (root.selectedIndex >= count)
+                            root.selectedIndex = count > 0 ? count - 1 : -1;
+                        if (root.selectedIndex < 0 && count > 0 && searchInput.text !== "")
+                            root.selectedIndex = 0;
+                        if (root.selectedIndex >= 0 && root.selectedIndex < count)
+                            resultsList.positionViewAtIndex(root.selectedIndex, ListView.Contain);
+                    })
 
                     delegate: Rectangle {
                         id: delegateRoot
@@ -224,7 +218,19 @@ Scope {
                         width: resultsList.width
                         height: 44
                         radius: 8
-                        color: "transparent"
+                        color: root.selectedIndex === delegateRoot.index ? "#313244" : "transparent"
+
+                        // Selection accent bar
+                        Rectangle {
+                            width: 3
+                            height: 24
+                            radius: 2
+                            color: "#cba6f7"
+                            anchors.left: parent.left
+                            anchors.leftMargin: 2
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: root.selectedIndex === delegateRoot.index
+                        }
 
                         RowLayout {
                             anchors.fill: parent
