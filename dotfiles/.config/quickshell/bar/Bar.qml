@@ -120,7 +120,19 @@ Scope {
                     Text {
                         Accessible.role: Accessible.StaticText
                         Accessible.name: "Active window: " + text
-                        text: Hyprland.activeToplevel ? Hyprland.activeToplevel.title : ""
+                        text: {
+                            const t = Hyprland.activeToplevel;
+                            if (!t)
+                                return "";
+                            const ws = t.workspace;
+                            const focused = Hyprland.focusedWorkspace;
+                            if (ws === null || focused === null)
+                                return "";
+                            if (ws.id === focused.id || ws.name.startsWith("special:")) {
+                                return t.title ?? "";
+                            }
+                            return "";
+                        }
                         color: "#cdd6f4"
                         font.pixelSize: 13
                         font.family: root.font
