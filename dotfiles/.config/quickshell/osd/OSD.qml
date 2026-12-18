@@ -13,25 +13,72 @@ Scope {
     property real volumeValue: 0
     property bool volumeMuted: false
 
-    // PipeWire tracking
+    // Still track the sink so PipeWire changes are visible to us
     PwObjectTracker {
         objects: [Pipewire.defaultAudioSink]
     }
 
+    // Read the authoritative volume/mute state from wpctl
+    function readVolume() {
+        volumeReadProc.running = true;
+    }
+
+    Process {
+        id: volumeReadProc
+        command: ["sh", "-c", "wpctl get-volume @DEFAULT_AUDIO_SINK@"]
+        running: false
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const out = text.trim();
+                const muted = out.includes("[MUTED]");
+                const match = out.match(/Volume:\s*([\d.]+)/);
+                if (match) {
+                    root.volumeValue = parseFloat(match[1]);
+                    root.volumeMuted = muted;
+                }
+            }
+        }
+    }
+
+    // Write volume through wpctl
+    function setVolume(v) {
+        const pct = Math.round(Math.max(0, Math.min(1, v)) * 100);
+        volumeSetProc.command = ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", pct + "%"];
+        volumeSetProc.running = true;
+    }
+
+    // Toggle mute through wpctl
+    function toggleMute() {
+        volumeSetProc.command = ["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"];
+        volumeSetProc.running = true;
+    }
+
+    Process {
+        id: volumeSetProc
+        running: false
+    }
+
+    // Re-read whenever PipeWire reports a change
     Connections {
         target: Pipewire.defaultAudioSink?.audio ?? null
 
         function onVolumeChanged() {
-            root.volumeValue = Pipewire.defaultAudioSink.audio.volume;
             root.showVolume = true;
             volumeHideTimer.restart();
+            root.readVolume();
         }
 
         function onMutedChanged() {
-            root.volumeMuted = Pipewire.defaultAudioSink.audio.muted;
             root.showVolume = true;
             volumeHideTimer.restart();
+            root.readVolume();
         }
+    }
+
+    // Also read once when the OSD is shown
+    onShowVolumeChanged: {
+        if (showVolume)
+            root.readVolume();
     }
 
     Timer {
