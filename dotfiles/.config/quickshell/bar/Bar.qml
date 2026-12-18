@@ -128,7 +128,7 @@ Scope {
                             const focused = Hyprland.focusedWorkspace;
                             if (ws === null || focused === null)
                                 return "";
-                            if (ws.id === focused.id || ws.name.startsWith("special:")) {
+                            if (ws.id === focused.id) {
                                 return t.title ?? "";
                             }
                             return "";
