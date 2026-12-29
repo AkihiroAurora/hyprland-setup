@@ -6,6 +6,7 @@ source "$SCRIPT_DIR/utils/display.sh"
 source "$SCRIPT_DIR/optionals/prismlauncher.sh"
 source "$SCRIPT_DIR/optionals/seanime.sh"
 source "$SCRIPT_DIR/optionals/equibop_proxy.sh"
+source "$SCRIPT_DIR/optionals/amdgpu_full_rgb.sh"
 
 set -e
 
@@ -56,6 +57,7 @@ main() {
         --unselected-prefix="  " \
         --header="Select actions to run:" \
         --height=10 \
+        "AMDGPU Full RGB Fix" \
         "PrismLauncher Setup" \
         "Seanime Setup" \
         "Configure Equibop Proxy") || true
@@ -69,6 +71,7 @@ main() {
     local item
     while IFS= read -r item; do
         case "$item" in
+        "AMDGPU Full RGB Fix") fix_amdgpu_rgb ;;
         "PrismLauncher Setup") install_prismlauncher ;;
         "Seanime Setup") install_seanime ;;
         "Configure Equibop Proxy") configure_equibop_proxy ;;
