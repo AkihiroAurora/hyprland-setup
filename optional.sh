@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/utils/display.sh"
 source "$SCRIPT_DIR/optionals/prismlauncher.sh"
 source "$SCRIPT_DIR/optionals/seanime.sh"
+source "$SCRIPT_DIR/optionals/equibop_proxy.sh"
 
 set -e
 
@@ -56,7 +57,8 @@ main() {
         --header="Select actions to run:" \
         --height=10 \
         "PrismLauncher Setup" \
-        "Seanime Setup") || true
+        "Seanime Setup" \
+        "Configure Equibop Proxy") || true
 
     if [ -z "$selections" ]; then
         print_error "nothing selected"
@@ -69,6 +71,7 @@ main() {
         case "$item" in
         "PrismLauncher Setup") install_prismlauncher ;;
         "Seanime Setup") install_seanime ;;
+        "Configure Equibop Proxy") configure_equibop_proxy ;;
         esac
         echo
     done <<<"$selections"
